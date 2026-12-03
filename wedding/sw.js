@@ -1,4 +1,4 @@
-const CACHE = 'syg-m-wedding-82edbd176f', SHELL = ["/wedding/assets/site.css?v=36eb89c45d", "/wedding/assets/site.js?v=9977d20129", "/wedding/icons/logo-light.webp", "/wedding/icons/logo-dark.webp"];
+const CACHE = 'syg-m-wedding-23cd7003ad', SHELL = ["/wedding/assets/site.css?v=a92f723151", "/wedding/assets/site.js?v=9977d20129", "/wedding/icons/logo-light.webp", "/wedding/icons/logo-dark.webp"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.indexOf('syg-m-wedding-') === 0 && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
